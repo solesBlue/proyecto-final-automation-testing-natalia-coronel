@@ -2,3 +2,8 @@
 .pytest_cache/
 __pycache__/
 *.pyc
+
+# Evidencias y reportes generados por Pytest
+reportes/capturas/
+reportes/screenshot
+reportes/*.html
