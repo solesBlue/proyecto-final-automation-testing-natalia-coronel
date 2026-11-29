@@ -3,9 +3,11 @@ import pytest
 import pytest_html
 import pathlib
 import base64
+import logging
 
 from datetime import datetime
 from selenium import webdriver
+from pathlib import Path
 
 ruta_captura = pathlib.Path("reportes/capturas")
 ruta_captura.mkdir(parents=True, exist_ok=True)
@@ -44,3 +46,11 @@ def pytest_runtest_makereport(item, call):
                 pytest_html.extras.png(imagen_base64, name="Captura del fallo")
             )
             reporte.extras = extras
+
+@pytest.fixture(autouse=True)
+def registrar_ejecucion(request):
+    logging.info("INICIO del test: %s", request.node.name)
+
+    yield
+
+    logging.info("FIN del test: %s", request.node.name)
