@@ -1,6 +1,9 @@
 
 import pytest
+import pytest_html
 import pathlib
+import base64
+
 from datetime import datetime
 from selenium import webdriver
 
@@ -30,3 +33,14 @@ def pytest_runtest_makereport(item, call):
 
             # Guardar la captura de pantalla en la ruta especificada
             driver.save_screenshot(str(ruta_archivo))
+
+            # Incorporar captura al reporte
+            imagen_base64 = base64.b64encode(
+                ruta_archivo.read_bytes()
+            ).decode("utf-8")
+
+            extras = getattr(reporte, "extras", [])
+            extras.append(
+                pytest_html.extras.png(imagen_base64, name="Captura del fallo")
+            )
+            reporte.extras = extras

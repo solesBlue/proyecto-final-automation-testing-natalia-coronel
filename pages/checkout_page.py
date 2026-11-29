@@ -39,6 +39,15 @@ class CheckoutPage:
         campo_codigo.clear()
         campo_codigo.send_keys(codigo_postal)
 
+        assert campo_nombre.get_attribute("value") == nombre, \
+            "El nombre no quedó cargado correctamente"
+
+        assert campo_apellido.get_attribute("value") == apellido, \
+            "El apellido no quedó cargado correctamente"
+
+        assert campo_codigo.get_attribute("value") == codigo_postal, \
+            "El código postal no quedó cargado correctamente"
+
         return self
 
     def continuar(self):
