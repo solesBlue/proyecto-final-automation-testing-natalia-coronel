@@ -1,3 +1,4 @@
+import logging
 
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
@@ -27,6 +28,7 @@ class LoginPage:
     def abrir(self):
         """Carga la URL de login en el navegador."""
         self.driver.get(self.URL)
+        logging.info("Página de login cargada")
         return self
 
     def completar_usuario(self, usuario: str):
@@ -36,6 +38,9 @@ class LoginPage:
         )
         campo.clear()
         campo.send_keys(usuario)
+
+        logging.info("Ingresado al login")
+
         return self
 
     def completar_clave(self, clave: str):
@@ -48,6 +53,9 @@ class LoginPage:
     def hacer_clic_login(self):
         """Hace clic en el boton Login."""
         self.driver.find_element(*self._LOGIN_BUTTON).click()
+        
+        logging.info("Se presionó el botón Login")
+
         return self
 
     def login_completo(self, usuario, clave):
@@ -69,6 +77,8 @@ class LoginPage:
                     self._ERROR_MESSAGE
                 )
             )
+            logging.info("Mensaje de error de autenticación detectado")
+
             return True
         except:
             return False

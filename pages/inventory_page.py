@@ -1,3 +1,4 @@
+import logging
 
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
@@ -33,22 +34,21 @@ class InventoryPage:
 
     def obtener_productos(self):
         """Obtiene la lista de productos disponibles."""
-        return self.driver.find_elements(*self._PRODUCTS)
+        productos = self.driver.find_elements(*self._PRODUCTS)
+
+        logging.info("Se encontraron %s productos en el inventario", len(productos))
+
+        return productos
 
     # 4. METODOS DE ACCION
     def agregar_primer_producto(self):
         """Agrega el primer producto disponible al carrito."""
         primer_boton = self.driver.find_elements(*self._ADD_BUTTONS)[0]
         primer_boton.click()
-        return self
 
-    # def obtener_contador_carrito(self):
-    #     """Obtiene el numero de productos en el carrito."""
-    #     try:
-    #         badge = self.driver.find_element(*self._CART_BADGE)
-    #         return int(badge.text)
-    #     except:
-    #         return 0
+        logging.info("Se agregó el primer producto al carrito")
+
+        return self
 
     def obtener_contador_carrito(self):
         """Obtiene la cantidad de productos agregados al carrito."""
@@ -98,6 +98,8 @@ class InventoryPage:
             By.CSS_SELECTOR, "option[value='lohi']"   #lohi	Abreviatura de low to high (menor a mayor).
         ).click()
 
+        logging.info("Se ordenaron los productos por precio ascendente")
+
         return self
 
     def obtener_texto_primer_boton(self):
@@ -114,6 +116,8 @@ class InventoryPage:
     def ir_al_carrito(self):
         """Navega a la pagina del carrito."""
         self.driver.find_element(*self._CART_LINK).click()
+
+        logging.info("Se navegó a la página del carrito")
 
         from pages.cart_page import CartPage
         return CartPage(self.driver)

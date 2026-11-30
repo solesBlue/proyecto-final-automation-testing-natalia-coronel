@@ -1,3 +1,4 @@
+import logging
 
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
@@ -47,6 +48,7 @@ class CheckoutPage:
         assert campo_codigo.get_attribute("value") == codigo_postal, \
             "El código postal no quedó cargado correctamente"
 
+        logging.info("Datos del comprador completados correctamente")
         return self
 
     def continuar(self):
@@ -57,11 +59,14 @@ class CheckoutPage:
         )
 
         boton_continuar.click()
+        logging.info("Se presionó Continue para acceder al resumen de compra")
 
         return self
 
     def finalizar_compra(self):
         """Presiona el boton Finish."""
+
+        logging.info("Se inició la finalización de compra")
 
         boton_finalizar = self.wait.until(
             EC.element_to_be_clickable(self._FINISH_BUTTON)
@@ -73,6 +78,8 @@ class CheckoutPage:
             EC.url_contains("checkout-complete.html")
         )
 
+        logging.info("Compra finalizada correctamente")
+
         return self
 
     # 4. METODOS DE VERIFICACION
@@ -82,6 +89,8 @@ class CheckoutPage:
         self.wait.until(
             EC.url_contains("checkout-step-two.html")
         )
+
+        logging.info("Resumen de compra OK")
 
         return "checkout-step-two.html" in self.driver.current_url
 
