@@ -3,7 +3,6 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-
 class CheckoutPage:
 
     # 1. LOCATORS
@@ -59,12 +58,6 @@ class CheckoutPage:
 
         boton_continuar.click()
 
-        # errores = self.driver.find_elements(*self._ERROR_MESSAGE)
-        # if errores:
-        #     print("Mensaje de error:", errores[0].text)
-        # else:
-        #     print("No se encontro mensaje de error")
-
         return self
 
     def finalizar_compra(self):
@@ -74,26 +67,11 @@ class CheckoutPage:
             EC.element_to_be_clickable(self._FINISH_BUTTON)
         )
 
-        # print("Finish visible:", boton_finalizar.is_displayed())
-        # print("Finish habilitado:", boton_finalizar.is_enabled())
-        # print("URL antes de Finish:", self.driver.current_url)
-
         boton_finalizar.click()
 
-        # try:
         self.wait.until(
-                EC.url_contains("checkout-complete.html")
-            )
-        # except:
-        #     print("URL despues de esperar:", self.driver.current_url)
-
-        #     errores = self.driver.find_elements(*self._ERROR_MESSAGE)
-        #     if errores:
-        #         print("Mensaje de error:", errores[0].text)
-        #     else:
-        #         print("Sin mensaje de error visible")
-        #     raise
-
+            EC.url_contains("checkout-complete.html")
+        )
 
         return self
 

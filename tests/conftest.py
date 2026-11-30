@@ -3,7 +3,6 @@ import pytest
 import pytest_html
 import pathlib
 import base64
-import logging
 
 from datetime import datetime
 from selenium import webdriver
@@ -15,8 +14,19 @@ ruta_captura.mkdir(parents=True, exist_ok=True)
 
 @pytest.fixture()
 def driver():
-    driver = webdriver.Chrome()
+    options = webdriver.ChromeOptions()
+
+    # Evita que Chrome guarde o compruebe contraseñas de prueba
+    options.add_experimental_option("prefs", {
+        "credentials_enable_service": False,
+        "profile.password_manager_enabled": False,
+        "profile.password_manager_leak_detection": False
+    })
+
+    driver = webdriver.Chrome(options=options)
+
     yield driver
+
     driver.quit()
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
@@ -46,11 +56,3 @@ def pytest_runtest_makereport(item, call):
                 pytest_html.extras.png(imagen_base64, name="Captura del fallo")
             )
             reporte.extras = extras
-
-@pytest.fixture(autouse=True)
-def registrar_ejecucion(request):
-    logging.info("INICIO del test: %s", request.node.name)
-
-    yield
-
-    logging.info("FIN del test: %s", request.node.name)
