@@ -1,3 +1,4 @@
+import logging
 
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
@@ -24,22 +25,37 @@ class CartPage:
     # 3. METODOS DE CONSULTA
     def obtener_productos_en_carrito(self):
         """Obtiene la lista de productos en el carrito."""
-        return self.driver.find_elements(*self._CART_ITEMS)
 
+        productos = self.driver.find_elements(*self._CART_ITEMS)
+
+        logging.info(
+            "Se encontraron %s productos en el carrito",
+            len(productos)
+        )
+
+        return productos
+    
     def obtener_nombres_productos(self):
         """Obtiene los nombres de todos los productos en el carrito."""
         elementos_nombre = self.driver.find_elements(*self._ITEM_NAMES)
+        logging.info("Cantidad de productos en el carrito: %s", len(elementos_nombre))
+
         return [elemento.text for elemento in elementos_nombre]
 
     def obtener_precios_productos(self):
         """Obtiene los precios de todos los productos del carrito."""
         elementos_precio = self.driver.find_elements(*self._ITEM_PRICES)
+        logging.info(
+            "Se encontraron %s precios de productos en el carrito",
+            len(elementos_precio)
+        )   
         return [elemento.text for elemento in elementos_precio]
 
     # 4. METODOS DE ACCION
     def continuar_comprando(self):
         """Regresa a la pagina de inventario."""
         self.driver.find_element(*self._CONTINUE_SHOPPING).click()
+
 
         from pages.inventory_page import InventoryPage
         return InventoryPage(self.driver)
@@ -58,6 +74,8 @@ class CartPage:
         )
 
         boton_checkout.click()
+
+        logging.info("Se presionó Checkout para iniciar el proceso de compra")  
 
         from pages.checkout_page import CheckoutPage
         return CheckoutPage(self.driver)
