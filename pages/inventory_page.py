@@ -43,7 +43,9 @@ class InventoryPage:
     # 4. METODOS DE ACCION
     def agregar_primer_producto(self):
         """Agrega el primer producto disponible al carrito."""
-        primer_boton = self.driver.find_elements(*self._ADD_BUTTONS)[0]
+        primer_boton = self.wait.until(
+            EC.element_to_be_clickable(self._ADD_BUTTONS)
+        )        
         primer_boton.click()
 
         logging.info("Se agregó el primer producto al carrito")
