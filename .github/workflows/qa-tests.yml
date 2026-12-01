@@ -1,0 +1,45 @@
+name: Pruebas automatizadas QA
+
+on:
+  push:
+    branches:
+      - main
+      - feature/github-actions
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Preparar carpeta de reportes
+        run: mkdir -p reportes
+
+      - name: Ejecutar pruebas automatizadas
+        run: xvfb-run -a python -m pytest
+
+      - name: Guardar reportes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes-qa
+          path: |
+            reportes/reporte.html
+            reportes/ejecucion.log
+          if-no-files-found: warn
