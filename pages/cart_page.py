@@ -26,8 +26,9 @@ class CartPage:
     def obtener_productos_en_carrito(self):
         """Obtiene la lista de productos en el carrito."""
 
-        productos = self.driver.find_elements(*self._CART_ITEMS)
-
+        productos = self.wait.until(
+            EC.presence_of_all_elements_located(self._CART_ITEMS)
+        )
         logging.info(
             "Se encontraron %s productos en el carrito",
             len(productos)
