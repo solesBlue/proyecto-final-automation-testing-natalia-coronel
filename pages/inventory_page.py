@@ -34,8 +34,9 @@ class InventoryPage:
 
     def obtener_productos(self):
         """Obtiene la lista de productos disponibles."""
-        productos = self.driver.find_elements(*self._PRODUCTS)
-
+        productos = self.wait.until(
+            EC.presence_of_all_elements_located(self._PRODUCTS)
+        )
         logging.info("Se encontraron %s productos en el inventario", len(productos))
 
         return productos
