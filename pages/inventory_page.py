@@ -117,9 +117,14 @@ class InventoryPage:
 
     def ir_al_carrito(self):
         """Navega a la pagina del carrito."""
-        self.driver.find_element(*self._CART_LINK).click()
+
+        boton_carrito = self.wait.until(
+                EC.element_to_be_clickable(self._CART_LINK)
+            )
+
+        boton_carrito.click()
 
         logging.info("Se navegó a la página del carrito")
-
+        
         from pages.cart_page import CartPage
         return CartPage(self.driver)
