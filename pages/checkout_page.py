@@ -21,21 +21,25 @@ class CheckoutPage:
         self.wait = WebDriverWait(driver, 10)
 
     # 3. METODOS DE ACCION
+
     def completar_datos(self, nombre: str, apellido: str, codigo_postal: str):
         """Completa los datos del comprador."""
 
         campo_nombre = self.wait.until(
             EC.visibility_of_element_located(self._FIRST_NAME)
         )
-
         campo_nombre.clear()
         campo_nombre.send_keys(nombre)
 
-        campo_apellido = self.driver.find_element(*self._LAST_NAME)
+        campo_apellido = self.wait.until(
+            EC.visibility_of_element_located(self._LAST_NAME)
+        )
         campo_apellido.clear()
         campo_apellido.send_keys(apellido)
 
-        campo_codigo = self.driver.find_element(*self._POSTAL_CODE)
+        campo_codigo = self.wait.until(
+            EC.visibility_of_element_located(self._POSTAL_CODE)
+        )
         campo_codigo.clear()
         campo_codigo.send_keys(codigo_postal)
 
@@ -49,7 +53,9 @@ class CheckoutPage:
             "El código postal no quedó cargado correctamente"
 
         logging.info("Datos del comprador completados correctamente")
+
         return self
+
 
     def continuar(self):
         """Presiona el boton Continue."""

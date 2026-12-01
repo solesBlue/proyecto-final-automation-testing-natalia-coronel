@@ -45,15 +45,24 @@ class LoginPage:
 
     def completar_clave(self, clave: str):
         """Escribe la contrasena."""
-        campo = self.driver.find_element(*self._PASS_INPUT)
+
+        campo = self.wait.until(
+            EC.visibility_of_element_located(self._PASS_INPUT)
+        )
+
         campo.clear()
         campo.send_keys(clave)
         return self
 
     def hacer_clic_login(self):
         """Hace clic en el boton Login."""
-        self.driver.find_element(*self._LOGIN_BUTTON).click()
         
+        boton = self.wait.until(
+            EC.element_to_be_clickable(self._LOGIN_BUTTON)
+        )
+
+        boton.click()
+
         logging.info("Se presionó el botón Login")
 
         return self

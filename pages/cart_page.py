@@ -38,25 +38,41 @@ class CartPage:
     
     def obtener_nombres_productos(self):
         """Obtiene los nombres de todos los productos en el carrito."""
-        elementos_nombre = self.driver.find_elements(*self._ITEM_NAMES)
-        logging.info("Cantidad de productos en el carrito: %s", len(elementos_nombre))
+
+        elementos_nombre = self.wait.until(
+            EC.presence_of_all_elements_located(self._ITEM_NAMES)
+        )
+
+        logging.info(
+            "Cantidad de productos en el carrito: %s",
+            len(elementos_nombre)
+        )
 
         return [elemento.text for elemento in elementos_nombre]
 
     def obtener_precios_productos(self):
         """Obtiene los precios de todos los productos del carrito."""
-        elementos_precio = self.driver.find_elements(*self._ITEM_PRICES)
+
+        elementos_precio = self.wait.until(
+            EC.presence_of_all_elements_located(self._ITEM_PRICES)
+        )
+
         logging.info(
             "Se encontraron %s precios de productos en el carrito",
             len(elementos_precio)
-        )   
+        )
+
         return [elemento.text for elemento in elementos_precio]
 
     # 4. METODOS DE ACCION
     def continuar_comprando(self):
         """Regresa a la pagina de inventario."""
-        self.driver.find_element(*self._CONTINUE_SHOPPING).click()
 
+        boton = self.wait.until(
+            EC.element_to_be_clickable(self._CONTINUE_SHOPPING)
+        )
+
+        boton.click()
 
         from pages.inventory_page import InventoryPage
         return InventoryPage(self.driver)
@@ -81,10 +97,4 @@ class CartPage:
         from pages.checkout_page import CheckoutPage
         return CheckoutPage(self.driver)
 
-    #Se crea un objeto CartPage después de navegar al carrito.
-    def ir_al_carrito(self):
-        """Navega a la pagina del carrito."""
-        self.driver.find_element(*self._CART_LINK).click()
-
-        from pages.cart_page import CartPage
-        return CartPage(self.driver)
+  

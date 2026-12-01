@@ -26,7 +26,13 @@ class InventoryPage:
     # 3. METODOS DE CONSULTA
     def obtener_titulo(self):
         """Obtiene el titulo de la pagina de inventario."""
-        return self.driver.find_element(*self._TITLE).text
+        titulo = self.wait.until(
+            EC.visibility_of_element_located(self._TITLE)
+        )
+
+        logging.info("Título del inventario obtenido: %s", titulo.text)
+
+        return titulo.text
 
     def obtener_titulo_navegador(self):
         """Obtiene el titulo de la pestaña del navegador."""
@@ -97,9 +103,11 @@ class InventoryPage:
 
     def esta_filtro_visible(self) -> bool:
         """Verifica si el filtro de ordenamiento esta visible."""
-        return self.driver.find_element(
-            *self._SORT_FILTER
-        ).is_displayed()
+        filtro = self.wait.until(
+            EC.visibility_of_element_located(self._SORT_FILTER)
+        )
+
+        return filtro.is_displayed()
 
 
     def ordenar_precio_ascendente(self):
