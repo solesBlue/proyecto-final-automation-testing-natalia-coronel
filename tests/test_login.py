@@ -22,9 +22,9 @@ def test_login_valido(driver):
     )
     assert "/inventory.html" in driver.current_url, "Error! Login failed: No se redirigió a la página de inventario (/inventory.html)."
 
-
-    inicio_producto = driver.find_element(By.CSS_SELECTOR, ".title")
-
+    inicio_producto = wait.until(
+        EC.visibility_of_element_located((By.CSS_SELECTOR, ".title"))
+    )
     assert inicio_producto.text == "Products", \
         "Error! No se visualiza la sección Products."
 
