@@ -61,11 +61,23 @@ class InventoryPage:
 
     def obtener_nombres_productos(self):
         """Obtiene los nombres de los productos."""
-        return self.driver.find_elements(*self._PRODUCT_NAMES)
+        nombres = self.wait.until(
+            EC.presence_of_all_elements_located(self._PRODUCT_NAMES)
+        )
+
+        logging.info("Se encontraron %s nombres de productos", len(nombres))
+
+        return nombres
 
     def obtener_precios_productos(self):
         """Obtiene los precios de los productos."""
-        return self.driver.find_elements(*self._PRODUCT_PRICES)
+        precios = self.wait.until(
+            EC.presence_of_all_elements_located(self._PRODUCT_PRICES)
+        )
+
+        logging.info("Se encontraron %s precios de productos", len(precios))
+
+        return precios
 
     #clase 9: Indica que esperamos que el método devuelva un valor booleano
     # def esta_menu_visible(self) -> bool:
